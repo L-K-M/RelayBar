@@ -1102,3 +1102,12 @@ h1 {
     transition: none;
   }
 }
+
+/* Werkhof UI 0.1.0 | Unlicense | Native controls for host-styled pages */
+@layer werkhof {
+  :where(.wh-controls) :where(button, input, select, textarea, a[href], summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--wh-focus, Highlight);
+    outline-offset: 3px;
+    scroll-margin-block: .75rem;
+  }
+}
