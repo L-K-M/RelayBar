@@ -37,6 +37,9 @@ jobs:
             || { echo "::error::NSHumanReadableCopyright in Packaging/Info.plist must name LICENSE's holder and the MIT License"; exit 1; }
 
   test:
+    # GitHub has few Mac machines. Only releases and runs started by hand use
+    # them: gh workflow run ci.yml --ref <branch>
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
     timeout-minutes: 45   # a wedged xcodebuild must not burn 6h of 10x-billed macOS runner time
     steps:
